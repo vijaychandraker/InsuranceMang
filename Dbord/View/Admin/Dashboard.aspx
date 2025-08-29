@@ -1,0 +1,321 @@
+<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Dashboard.aspx.cs" Inherits="Dbord.View.Admin.Dashboard" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style>
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        .table th {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            word-wrap: break-word;
+        }
+        .table td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+        .table td.actions {
+            white-space: nowrap;
+            word-wrap: normal;
+        }
+        .table tr:nth-child(even) { background-color: #f2f2f2; }
+        .table tr:hover { background-color: #ddd; }
+        .btn-icon { margin-right: 5px; }
+        .form-control { width: 100%; padding: 5px; box-sizing: border-box; }
+        .d-none { display: none; }
+    </style>
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="<%= ResolveUrl("~/View/Admin/Dashboard.aspx") %>">Home</a></li>
+                        <li class="breadcrumb-item active">Dashboard</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container-fluid">
+            <!-- Summary Cards -->
+            <div class="row">
+                <div class="col-lg-4 sm-12">
+                    <div class="small-box glass accent-blue">
+                        <div class="inner">
+                            <h3><asp:Label ID="lbltotal" runat="server" Text="0"></asp:Label></h3>
+                            <p>Total Policies</p>
+                        </div>
+                        <div class="icon">
+                            <i class="far fa-envelope"></i>
+                        </div>
+                        <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 sm-12">
+                    <div class="small-box glass accent-green">
+                        <div class="inner">
+                            <h3><asp:Label ID="lblowner" runat="server" Text="0"></asp:Label></h3>
+                            <p>More Than One Policy Holder</p>
+                        </div>
+                        <div class="icon">
+                            <i class="far fa-user"></i>
+                        </div>
+                        <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 sm-12">
+                    <div class="small-box glass accent-orange">
+                        <div class="inner">
+                            <h3><asp:Label ID="lblincomplete" runat="server" Text="0"></asp:Label></h3>
+                            <p>Others</p>
+                        </div>
+                        <div class="icon">
+                            <i class="far fa-file"></i>
+                        </div>
+                        <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="row">
+                <div class="col-lg-6 sm-12">
+                    <div class="card glass accent-purple">
+                        <div class="card-header">
+                            <h3 class="card-title">Company Wise Policy</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="companyChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 sm-12">
+                    <div class="card glass accent-cyan">
+                        <div class="card-header">
+                            <h3 class="card-title">Category Wise Policy</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="CategoryChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GridView -->
+            <div class="row">
+                <div class="col-lg-12 sm-12">
+                    <div class="card glass">
+                        <div class="card-header">
+                            <h3 class="card-title">Detail Policy Holders</h3>
+                        </div>
+
+                        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+                        <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                            <ContentTemplate>
+                                <div class="card-body">
+                                    <div style="margin-bottom:10px; display: flex; align-items: center; gap: 5px;">
+                                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" />
+                                        <asp:Button ID="btnSearch_dash" runat="server" Text="Search" OnClick="btnSearch_dash_Click" CssClass="btn btn-primary" />
+                                        <asp:Button ID="btnClearSearch_dash" runat="server" Text="Clear" OnClick="btnClearSearch_dash_Click" CssClass="btn btn-secondary" />
+                                    </div>
+
+                                    <div class="table-responsive">
+                                     <asp:GridView ID="gvdashboard" runat="server" AutoGenerateColumns="False"
+    DataKeyNames="PolicyID" CssClass="table grid-modern table-hover table-striped"
+    AllowPaging="True" PageSize="5"
+    PagerSettings-Mode="NumericFirstLast" PagerSettings-PageButtonCount="10" PagerSettings-Position="Bottom"
+    
+   
+    OnPageIndexChanging="gvdashboard_PageIndexChanging"
+    OnRowDataBound="gvdashboard_RowDataBound">
+    
+    <Columns>
+        <asp:TemplateField HeaderText="S.No">
+            <ItemTemplate>
+                <%# ((GridViewRow)Container).RowIndex + 1 + (gvdashboard.PageIndex * gvdashboard.PageSize) %>
+            </ItemTemplate>
+        </asp:TemplateField>
+
+     
+        <asp:BoundField DataField="Name" HeaderText="Customer Name" />
+        <asp:BoundField DataField="OwnerName" HeaderText="Owner" />
+        <asp:BoundField DataField="Address" HeaderText="Address" />
+        <asp:BoundField DataField="VehicleNo" HeaderText="Vehicle No" />
+        <asp:BoundField DataField="Particular" HeaderText="Particular" />
+        <asp:BoundField DataField="SumInsured" HeaderText="Sum Insured" />
+        <asp:BoundField DataField="Premium" HeaderText="Premium" />
+        <asp:BoundField DataField="NCB" HeaderText="NCB" />
+        <asp:BoundField DataField="PolicyNo" HeaderText="Policy No" />
+        <asp:BoundField DataField="InsuredDate" HeaderText="Start Date" DataFormatString="{0:dd/MM/yyyy}" />
+        <asp:BoundField DataField="ExpireDate" HeaderText="End Date" DataFormatString="{0:dd/MM/yyyy}" />
+        <asp:BoundField DataField="CompanyName" HeaderText="Company" />
+        <asp:BoundField DataField="CategoryName" HeaderText="Category" />
+    </Columns>
+
+</asp:GridView>
+                                    </div>
+
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <script type="text/javascript">
+        var companies = [];
+        var totals = [];
+
+        <% 
+            System.Data.DataTable dt = ViewState["CompanyData"] as System.Data.DataTable;
+            if (dt != null)
+            {
+                foreach (System.Data.DataRow row in dt.Rows)
+                {
+        %>
+        companies.push('<%= row["CompanyName"].ToString() %>');
+        totals.push(<%= row["Count"] %>);
+        <% 
+                }
+            }
+        %>
+        var ctx = document.getElementById('companyChart').getContext('2d');
+        var grad1 = ctx.createLinearGradient(0, 0, 0, 250);
+        grad1.addColorStop(0, 'rgba(99, 102, 241, 0.9)');
+        grad1.addColorStop(1, 'rgba(59, 130, 246, 0.6)');
+        var companyChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: companies,
+                datasets: [{
+                    label: 'Total Policies',
+                    data: totals,
+                    backgroundColor: grad1,
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'end',
+                        color: '#fff',
+                        font: { weight: 'bold', size: 12 },
+                        formatter: function (value) { return value; }
+                    },
+                    legend: { display: false, labels: { color: '#fff' } }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Company', color: '#fff' },
+                        ticks: { autoSkip: false, maxRotation: 45, minRotation: 45, color: '#fff' },
+                        grid: { display: false },
+                        stacked: false
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: 3500,
+                        title: { display: true, text: 'Total Policies', color: '#fff' },
+                        ticks: { color: '#fff' },
+                        grid: { color: 'rgba(255,255,255,0.08)' }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+    </script>
+
+    <script type="text/javascript">
+        var Category = [];
+        var totals = [];
+
+        <% 
+            System.Data.DataTable dtcategory = ViewState["CategoryData"] as System.Data.DataTable;
+            if (dtcategory != null)
+            {
+                foreach (System.Data.DataRow row in dtcategory.Rows)
+                {
+        %>
+        Category.push('<%= row["CategoryName"].ToString() %>');
+        totals.push(<%= row["Count"] %>);
+        <% 
+                }
+            }
+        %>
+        var ctx = document.getElementById('CategoryChart').getContext('2d');
+        var grad2 = ctx.createLinearGradient(0, 0, 0, 250);
+        grad2.addColorStop(0, 'rgba(34, 211, 238, 0.9)');
+        grad2.addColorStop(1, 'rgba(167, 139, 250, 0.7)');
+        var CategoryChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: Category,
+                datasets: [{
+                    label: 'Total Policies',
+                    data: totals,
+                    backgroundColor: grad2,
+                    borderColor: 'rgba(34, 211, 238, 1)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'end',
+                        color: '#fff',
+                        font: { weight: 'bold', size: 12 },
+                        formatter: function (value) { return value; }
+                    },
+                    legend: { display: false, labels: { color: '#fff' } }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Category', color: '#fff' },
+                        ticks: { autoSkip: false, maxRotation: 45, minRotation: 45, color: '#fff' },
+                        grid: { display: false },
+                        stacked: false
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: 2500,
+                        title: { display: true, text: 'Total Policies', color: '#fff' },
+                        ticks: { color: '#fff' },
+                        grid: { color: 'rgba(255,255,255,0.08)' }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+    </script>
+</asp:Content>

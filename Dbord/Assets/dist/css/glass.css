@@ -1,0 +1,486 @@
+/* Glassmorphism theme overrides for AdminLTE */
+/* Fallbacks for browsers without backdrop-filter */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.22);
+  --glass-bg-dark: rgba(15, 23, 42, 0.40);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  /* Vibrant accents */
+  --accent-pink: #ff6ec7;
+  --accent-purple: #a78bfa;
+  --accent-blue: #60a5fa;
+  --accent-cyan: #22d3ee;
+  --accent-green: #34d399;
+  --accent-yellow: #fbbf24;
+  --accent-orange: #fb923c;
+}
+
+/* App background with subtle gradient */
+body.hold-transition::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: 
+              radial-gradient(1200px 800px at 10% 10%, rgba(142, 197, 252, 0.35), transparent),
+              radial-gradient(1100px 700px at 85% 15%, rgba(224, 195, 252, 0.35), transparent),
+              radial-gradient(900px 600px at 20% 80%, rgba(251, 191, 36, 0.25), transparent),
+              radial-gradient(800px 500px at 90% 85%, rgba(52, 211, 153, 0.25), transparent),
+              linear-gradient(120deg, #0f172a 0%, #1e293b 45%, #0b1220 100%);
+  z-index: -2;
+}
+
+/* Subtle texture overlay */
+body.hold-transition::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="1" cy="1" r="1" fill="%23ffffff0f"/></svg>');
+  opacity: 0.25;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Generic glass panel utility */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Accent ring utilities for colorful borders */
+.glass.accent-pink { border-color: color-mix(in lab, var(--glass-border), var(--accent-pink) 55%); }
+.glass.accent-purple { border-color: color-mix(in lab, var(--glass-border), var(--accent-purple) 55%); }
+.glass.accent-blue { border-color: color-mix(in lab, var(--glass-border), var(--accent-blue) 55%); }
+.glass.accent-cyan { border-color: color-mix(in lab, var(--glass-border), var(--accent-cyan) 55%); }
+.glass.accent-green { border-color: color-mix(in lab, var(--glass-border), var(--accent-green) 55%); }
+.glass.accent-yellow { border-color: color-mix(in lab, var(--glass-border), var(--accent-yellow) 55%); }
+.glass.accent-orange { border-color: color-mix(in lab, var(--glass-border), var(--accent-orange) 55%); }
+
+/* Subtle colorful inner glow */
+.glass.accent-pink,
+.glass.accent-purple,
+.glass.accent-blue,
+.glass.accent-cyan,
+.glass.accent-green,
+.glass.accent-yellow,
+.glass.accent-orange { box-shadow: 0 8px 24px rgba(0,0,0,.2), inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 2px rgba(255,255,255,.04); }
+
+/* Colorful gradient backgrounds for cards and small boxes */
+.card.glass.accent-blue, .small-box.glass.accent-blue {
+  background: linear-gradient(135deg, rgba(59,130,246,0.45), rgba(99,102,241,0.45)) , var(--glass-bg) !important;
+}
+.card.glass.accent-purple, .small-box.glass.accent-purple {
+  background: linear-gradient(135deg, rgba(167,139,250,0.45), rgba(236,72,153,0.40)) , var(--glass-bg) !important;
+}
+.card.glass.accent-pink, .small-box.glass.accent-pink {
+  background: linear-gradient(135deg, rgba(236,72,153,0.45), rgba(244,114,182,0.40)) , var(--glass-bg) !important;
+}
+.card.glass.accent-cyan, .small-box.glass.accent-cyan {
+  background: linear-gradient(135deg, rgba(34,211,238,0.45), rgba(59,130,246,0.40)) , var(--glass-bg) !important;
+}
+.card.glass.accent-green, .small-box.glass.accent-green {
+  background: linear-gradient(135deg, rgba(34,197,94,0.45), rgba(52,211,153,0.40)) , var(--glass-bg) !important;
+}
+.card.glass.accent-yellow, .small-box.glass.accent-yellow {
+  background: linear-gradient(135deg, rgba(251,191,36,0.45), rgba(245,158,11,0.40)) , var(--glass-bg) !important;
+}
+.card.glass.accent-orange, .small-box.glass.accent-orange {
+  background: linear-gradient(135deg, rgba(251,146,60,0.45), rgba(244,63,94,0.40)) , var(--glass-bg) !important;
+}
+
+/* Hover: slightly increase saturation/brightness */
+.card.glass[class*="accent-"]:hover,
+.small-box.glass[class*="accent-"]:hover {
+  filter: brightness(1.05) saturate(1.08);
+}
+
+/* Navbar */
+.main-header.navbar {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.35), rgba(167, 139, 250, 0.35)) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+.main-header .navbar-nav { flex-direction: row; align-items: center; }
+.main-header .navbar-nav.ml-auto { margin-left: auto !important; }
+.main-header .navbar-nav .nav-item, .main-header .navbar-nav .nav-link { display: flex; align-items: center; }
+.main-header .navbar-nav .nav-link { padding: 0.5rem 0.75rem; }
+
+/* Sidebar brand alignment */
+.main-sidebar .brand-link { display: flex; align-items: center; gap: 8px; padding: 0.85rem 1rem; }
+
+/* Stabilize content spacing relative to sidebar toggle without fighting AdminLTE */
+body.layout-fixed .content-wrapper { min-height: calc(100vh - 57px); }
+@media (min-width: 992px) {
+  body.sidebar-mini .content-wrapper { transition: margin-left .2s ease; }
+}
+
+/* Sidebar */
+.main-sidebar {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.65), rgba(96, 165, 250, 0.15) 35%, rgba(167, 139, 250, 0.15) 65%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  border-right: 1px solid var(--glass-border);
+}
+.brand-link {
+  background: transparent !important;
+}
+.nav-sidebar > .nav-item > .nav-link {
+  background: transparent;
+  border: 1px solid transparent;
+}
+.nav-sidebar > .nav-item > .nav-link.active,
+.nav-sidebar > .nav-item > .nav-link:hover {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.35), rgba(34, 211, 238, 0.35));
+  border-color: var(--glass-border);
+}
+
+/* Content wrapper */
+.content-wrapper {
+  background: transparent !important;
+}
+
+/* Cards */
+.card,
+.small-box,
+.info-box,
+.callout,
+.modal-content,
+.dropdown-menu,
+.toast {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+.card-header, .card-footer {
+  background: transparent !important;
+  border-color: var(--glass-border) !important;
+}
+
+/* Colorful card title text */
+.card-header .card-title,
+.card-header h3.card-title {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Force white text on cards and small boxes */
+.card .card-header,
+.card .card-header .card-title,
+.card .card-body,
+.card .card-footer {
+  color: #fff !important;
+}
+/* Override gradient title to white specifically for readability */
+.card-header .card-title,
+.card-header h3.card-title {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: #fff !important;
+}
+
+/* Small box text colors */
+.small-box .inner h3,
+.small-box .inner p,
+.small-box .icon,
+.small-box .small-box-footer {
+  color: #fff !important;
+}
+
+/* Make small-box icons more faded and subtle */
+.small-box .icon {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  bottom: auto;
+  transform: none;
+  font-size: 56px;
+  line-height: 1;
+  z-index: 0;
+  opacity: 0.15 !important;
+  filter: saturate(0.85);
+}
+.small-box:hover .icon {
+  opacity: 0.20 !important;
+}
+
+/* Ensure icon doesn't overlap text */
+.small-box { position: relative; }
+.small-box .inner { position: relative; z-index: 1; padding-right: 64px; }
+
+/* Preserve GridView/Table text colors inside cards (do not force white) */
+.card .card-body .table,
+.card .card-body .table tbody,
+.card .card-body .table th,
+.card .card-body .table td {
+  color: inherit !important;
+}
+
+/* Logout icon button: no background/border, clean hover */
+#btnLogout {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  padding: 0 6px !important;
+}
+#btnLogout:hover,
+#btnLogout:focus,
+#btnLogout:active {
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+/* =============================
+   Colorful Glass Login Styling
+   Scoped to login page only
+   ============================= */
+body.login-page {
+  /* Vibrant gradient backdrop */
+  background: radial-gradient(1200px 800px at 10% 10%, rgba(99,102,241,0.45), transparent 60%),
+              radial-gradient(900px 600px at 90% 20%, rgba(236,72,153,0.42), transparent 60%),
+              radial-gradient(1000px 700px at 30% 90%, rgba(34,197,94,0.35), transparent 60%),
+              linear-gradient(180deg, #0f172a 0%, #111827 100%) !important;
+  min-height: 100vh;
+}
+
+body.login-page .login-box .card.glass {
+  background: rgba(17, 24, 39, 0.55) !important; /* dark translucent */
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+}
+
+/* Colorful accent ring around the card */
+body.login-page .login-box .card.glass.accent-blue,
+body.login-page .login-box .card.glass.accent-purple,
+body.login-page .login-box .card.glass.accent-green,
+body.login-page .login-box .card.glass.accent-pink {
+  position: relative;
+}
+body.login-page .login-box .card.glass.accent-blue::before,
+body.login-page .login-box .card.glass.accent-purple::before,
+body.login-page .login-box .card.glass.accent-green::before,
+body.login-page .login-box .card.glass.accent-pink::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, rgba(99,102,241,0.8), rgba(59,130,246,0.6), rgba(236,72,153,0.7));
+  filter: blur(12px);
+  z-index: 0;
+}
+body.login-page .login-box .card.glass > .card-body { position: relative; z-index: 1; }
+
+/* Ensure default AdminLTE white background doesn't cover glass */
+body.login-page .login-card-body { 
+  background: transparent !important; 
+}
+
+/* Typography and messages */
+body.login-page .login-card-body,
+body.login-page .login-box-msg {
+  color: #f8fafc !important;
+}
+
+/* Input groups */
+body.login-page .input-group .form-control {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  color: #fff !important;
+}
+body.login-page .input-group .form-control::placeholder { color: rgba(255,255,255,0.8) !important; }
+body.login-page .input-group .input-group-text {
+  background: rgba(255,255,255,0.10) !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  color: #fff !important;
+}
+
+/* Buttons */
+body.login-page .btn-primary {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #EC4899 100%) !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(99,102,241,0.35) !important;
+}
+body.login-page .btn-primary:hover { filter: brightness(1.05); box-shadow: 0 8px 20px rgba(99,102,241,0.45) !important; }
+
+/* Captcha refresh link */
+body.login-page a { color: #c7d2fe !important; }
+body.login-page a:hover { color: #e879f9 !important; }
+
+/* Tables */
+.table {
+  background: transparent;
+}
+.table.grid-modern {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--glass-shadow);
+}
+.table.grid-modern thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.15);
+  color: #111827; /* keep header text dark */
+  backdrop-filter: blur(8px);
+}
+.table.grid-modern tbody tr {
+  transition: background-color .2s ease, transform .1s ease;
+}
+.table.grid-modern tbody tr:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+.table.grid-modern td, .table.grid-modern th {
+  border-color: var(--glass-border);
+}
+.table.grid-modern td {
+  vertical-align: middle;
+}
+
+/* Pager styles for GridView */
+.grid-pager {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 0 0;
+}
+.grid-pager a, .grid-pager span {
+  display: inline-block;
+  min-width: 32px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: #111827 !important; /* keep pager text dark */
+}
+.grid-pager span { /* current page */
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.35), rgba(167, 139, 250, 0.35));
+}
+.grid-pager a:hover {
+  filter: brightness(1.05) saturate(1.05);
+}
+.table thead th {
+  background: rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--glass-border);
+}
+.table tbody tr {
+  background: rgba(255, 255, 255, 0.06);
+}
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Strong override: make grid-modern table text black for readability */
+.table.grid-modern,
+.table.grid-modern th,
+.table.grid-modern td,
+.table.grid-modern a {
+  color: #111827 !important;
+}
+
+/* Extra specificity to beat inherited white from cards */
+.card .card-body .table.grid-modern,
+.card .card-body .table.grid-modern thead th,
+.card .card-body .table.grid-modern tbody td,
+.card .card-body .table.grid-modern tbody tr,
+.card .card-body .table.grid-modern tbody tr:hover,
+.card .card-body .table.grid-modern a {
+  color: #111827 !important;
+}
+
+/* Forms */
+.form-control,
+.input-group-text,
+.custom-select,
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: #e5e7eb !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.6) !important;
+}
+::placeholder { color: #cbd5e1 !important; opacity: 0.8; }
+
+/* Buttons */
+.btn,
+.btn-default,
+.btn-primary,
+.btn-secondary,
+.btn-success,
+.btn-danger,
+.btn-info,
+.btn-warning {
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--glass-shadow);
+}
+.btn-primary { background: rgba(59, 130, 246, 0.55) !important; }
+.btn-success { background: rgba(34, 197, 94, 0.55) !important; }
+.btn-danger  { background: rgba(239, 68, 68, 0.55) !important; }
+.btn-warning { background: rgba(245, 158, 11, 0.55) !important; color: #111827 !important; }
+.btn-info    { background: rgba(6, 182, 212, 0.55) !important; }
+
+/* Gradient buttons for extra colorfulness */
+.btn-primary { background-image: linear-gradient(90deg, rgba(59,130,246,.8), rgba(167,139,250,.8)) !important; }
+.btn-success { background-image: linear-gradient(90deg, rgba(34,197,94,.8), rgba(52,211,153,.8)) !important; }
+.btn-danger  { background-image: linear-gradient(90deg, rgba(239,68,68,.85), rgba(251,146,60,.8)) !important; }
+.btn-warning { background-image: linear-gradient(90deg, rgba(245,158,11,.9), rgba(250,204,21,.9)) !important; color: #111827 !important; }
+.btn-info    { background-image: linear-gradient(90deg, rgba(6,182,212,.85), rgba(59,130,246,.8)) !important; }
+
+/* Hover brightness */
+.btn:hover { filter: brightness(1.05) saturate(1.05); }
+
+/* Footer */
+.main-footer {
+  background: var(--glass-bg) !important;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* DataTables and plugins tweaks */
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+/* Accessibility: reduce transparency preference */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass,
+  .main-header.navbar,
+  .main-sidebar,
+  .card,
+  .small-box,
+  .info-box,
+  .callout,
+  .modal-content,
+  .dropdown-menu,
+  .toast {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(17, 24, 39, 0.9) !important;
+  }
+}
